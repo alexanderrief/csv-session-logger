@@ -17,3 +17,32 @@ class Logger:
         if key in self._buffer:
             raise ValueError(f"Key '{key}' is already registered.")
         self._buffer[key] = {"values": [], "unit": unit, "t_wall": []}
+
+    def log(self, key: str, value: float) -> None:
+        if key not in self._buffer:
+            raise ValueError(f"Key '{key}' is not registered. Call register() first.")
+
+        self._buffer[key]["values"].append(float(value))
+        self._buffer[key]["t_wall"].append(time.time())
+
+    def save(self) -> Path:
+
+        path = Path(self.output_dir) / f"{self.session}_{self._created_at}.csv"
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        concat: dict = {}
+        for key in self._buffer:
+            unit = self._buffer[key]["unit"]
+            label = f"{key} [{unit}]" if unit is not None else key
+            concat[label] = pd.Series(
+                data=self._buffer[key]["values"],
+                index=self._buffer[key]["t_wall"],
+            )
+
+        df = pd.DataFrame(concat)
+        df.index.name = "t_wall"
+
+        df.to_csv(path, float_format="%.8f")
+
+        return path.resolve()
