@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv-session-logger"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+]
+
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["csv_session_logger*"]
+exclude = ["tests*", "examples*", "logs*"]
