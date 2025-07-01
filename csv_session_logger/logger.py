@@ -12,3 +12,8 @@ class Logger:
         self.output_dir = output_dir
         self._created_at = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         self._buffer: dict = {}
+
+    def register(self, key: str, unit: str | None = None) -> None:
+        if key in self._buffer:
+            raise ValueError(f"Key '{key}' is already registered.")
+        self._buffer[key] = {"values": [], "unit": unit, "t_wall": []}
