@@ -7,9 +7,10 @@ from pathlib import Path
 
 class Logger:
 
-    def __init__(self, session: str, output_dir: str = "logs/"):
+    def __init__(self, session: str, output_dir: str = "logs/", fill: str = "none"):
         self.session = session
         self.output_dir = output_dir
+        self._fill = fill
         self._created_at = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         self._buffer: dict = {}
 
@@ -58,6 +59,11 @@ class Logger:
 
         df = pd.DataFrame(concat)
         df.index.name = "t_wall"
+
+        if self._fill == "ffill":
+            df = df.ffill()
+        elif self._fill == "mean":
+            df = df.interpolate()
 
         df.to_csv(path, float_format="%.8f")
 
