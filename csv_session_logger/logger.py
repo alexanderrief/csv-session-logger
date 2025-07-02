@@ -13,10 +13,18 @@ class Logger:
         self._created_at = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         self._buffer: dict = {}
 
-    def register(self, key: str, unit: str | None = None) -> None:
-        if key in self._buffer:
-            raise ValueError(f"Key '{key}' is already registered.")
-        self._buffer[key] = {"values": [], "unit": unit, "t_wall": []}
+    def register(self, key: str | list[str], unit: str | list[str] | None = None) -> None:
+        if isinstance(unit, list) and len(unit) != len(key):
+            raise ValueError(...)
+        
+        if isinstance(key, str):
+            key = [key]
+        
+        for i, k in enumerate(key):
+            u = unit[i] if isinstance(unit, list) else unit
+            if k in self._buffer:
+                raise ValueError(f"Key '{k}' is already registered.")
+            self._buffer[k] = {"values": [], "unit": u, "t_wall": []}
 
     def log(self, key: str, value: float) -> None:
         if key not in self._buffer:
@@ -24,6 +32,14 @@ class Logger:
 
         self._buffer[key]["values"].append(float(value))
         self._buffer[key]["t_wall"].append(time.time())
+
+    def log_many(self, data: dict[str, float]) -> None:
+        t_wall = time.time()
+        for k in data:
+            if k not in self._buffer:
+                raise ValueError(f"Key '{k}' is not registered. Call register() first.")
+            self._buffer[k]["values"].append(float(data[k]))
+            self._buffer[k]["t_wall"].append(t_wall)
 
     def save(self) -> Path:
 
