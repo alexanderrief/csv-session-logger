@@ -8,6 +8,11 @@ from pathlib import Path
 class Logger:
 
     def __init__(self, session: str, output_dir: str = "logs/", fill: str = "none"):
+        if fill not in ("none", "ffill", "mean"):
+            raise ValueError(
+                f"Invalid fill strategy: '{fill}'. Must be 'none', 'ffill' or 'mean'."
+            )
+
         self.session = session
         self.output_dir = output_dir
         self._fill = fill
