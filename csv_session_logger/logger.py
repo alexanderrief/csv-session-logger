@@ -49,6 +49,9 @@ class Logger:
 
     def save(self) -> Path:
 
+        if not any(self._buffer[k]["values"] for k in self._buffer):
+            raise RuntimeError("Buffer is empty. Nothing to save.")
+
         path = Path(self.output_dir) / f"{self.session}_{self._created_at}.csv"
 
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -73,3 +76,35 @@ class Logger:
         df.to_csv(path, float_format="%.8f")
 
         return path.resolve()
+
+    def reset(self) -> None:
+        self._created_at = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+        for key in self._buffer:
+            self._buffer[key]["values"] = []
+            self._buffer[key]["t_wall"] = []
+
+    def summary(self) -> None:
+        labels = []
+        for k in self._buffer:
+            unit = self._buffer[k]["unit"]
+            label = f"{k} [{unit}]" if unit is not None else k
+            labels.append(label)
+        
+        samples = list(map(lambda k: len(self._buffer[k]["values"]), self._buffer))
+
+        all_t = []
+        for k in self._buffer:
+            for t in self._buffer[k]["t_wall"]:
+                all_t.append(t)
+        duration = max(all_t) - min(all_t)
+        
+        print(
+            "=" * 35,
+            f"Session:  {self.session}",
+            f"Channels: {', '.join(labels)}",
+            f"Samples:  {samples}",
+            f"Duration: {duration:.4f}s",
+            "=" * 35,
+            sep="\n"
+        )
