@@ -47,12 +47,17 @@ class Logger:
             self._buffer[k]["values"].append(float(data[k]))
             self._buffer[k]["t_wall"].append(t_wall)
 
-    def save(self) -> Path:
+    def save(self, filename: str | None = None) -> Path:
 
         if not any(self._buffer[k]["values"] for k in self._buffer):
             raise RuntimeError("Buffer is empty. Nothing to save.")
 
-        path = Path(self.output_dir) / f"{self.session}_{self._created_at}.csv"
+        if filename is not None:
+            if not filename.endswith(".csv"):
+                raise ValueError(f"filename must end with '.csv', got '{filename}'")
+            path = Path(self.output_dir) / filename
+        else:
+            path = Path(self.output_dir) / f"{self.session}_{self._created_at}.csv"
 
         path.parent.mkdir(parents=True, exist_ok=True)
 
