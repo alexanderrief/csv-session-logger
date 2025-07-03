@@ -19,6 +19,10 @@ class Logger:
         self._created_at = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         self._buffer: dict = {}
 
+    def __repr__(self) -> str:
+        return f"Logger(session='{self.session}', channels={len(self._buffer)})"       
+        
+
     def register(self, key: str | list[str], unit: str | list[str] | None = None) -> None:
         if isinstance(unit, list) and len(unit) != len(key):
             raise ValueError(...)
