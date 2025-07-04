@@ -24,6 +24,9 @@ def run_plot(args) -> None:
     if True:
         _, axes = plt.subplots(nrows=len(df.columns))
 
+        if len(df.columns) == 1:
+            axes = [axes]
+
         for i, col in enumerate(df.columns):
             axes[i].plot(t, df[col])
             axes[i].set_ylabel(col)
