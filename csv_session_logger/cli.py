@@ -3,7 +3,6 @@ from argparse import ArgumentParser
 import pandas as pd
 
 import matplotlib.pyplot as plt
-import os
 
 def run_info(csv_file: str) -> None:
     df = pd.read_csv(csv_file, index_col="t_wall")
