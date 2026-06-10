@@ -51,6 +51,8 @@ log.register(["t_sim", "x", "x_dot", "x_ref", "error", "F"],
 t = 0.0
 for _ in range(n_steps):
 
+    print(f"t={t}")  # debug
+
     ref   = x_ref(t)
     error = ref - x
     F     = Kp * error
