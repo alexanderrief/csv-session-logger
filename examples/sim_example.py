@@ -33,9 +33,8 @@ n_steps = int(t_end / dt)
 
 # --- Reference trajectory: step at t=2s, then sine wave ---
 def x_ref(t: float) -> float:
-    if t < 2.0:
-        return 0.0
-    return 1.0 + 0.3 * np.sin(t - 2.0)
+    return 0.0 if t < 2.0 else 1.0
+
 
 
 # --- Initial state ---
