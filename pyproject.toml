@@ -16,6 +16,9 @@ dependencies = [
 
 readme = "README.md"
 
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
 [project.scripts]
 csl = "csv_session_logger.cli:main"
 
