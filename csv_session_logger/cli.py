@@ -22,7 +22,7 @@ def run_plot(args) -> None:
 
     if args.time is not None and args.xy is not None:
         raise ValueError("Cannot use -t and -x together. Choose one.")
-
+    
     if args.xy is None and args.time is None:
         _, axes = plt.subplots(nrows=len(df.columns))
 
@@ -102,7 +102,6 @@ def run_plot(args) -> None:
 
         plt.tight_layout()
         plt.show()
-
 
     
 def main() -> None:

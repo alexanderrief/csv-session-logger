@@ -36,7 +36,6 @@ def x_ref(t: float) -> float:
     return 0.0 if t < 2.0 else 1.0
 
 
-
 # --- Initial state ---
 x     = 0.0   # position [m]
 x_dot = 0.0   # velocity [m/s]
